@@ -34,11 +34,11 @@ Copy this to create your own app
     APP.PrintName = "App Name"
     -- Path to the icon (materials/vgui/gphone/….)
     APP.Icon = "vgui/gphone/app_image.png"
--- (optional) Gamemode in which this app can be run, only use if the app has gamemode-specific functions or variables
-APP.Gamemode = "DarkRP"
+    -- (optional) Gamemode in which this app can be run, only use if the app has gamemode-specific functions or variables
+    APP.Gamemode = "DarkRP"
 
--- Called when your App opens
-function APP.Run( objects, screen )	
+    -- Called when your App opens
+    function APP.Run( objects, screen )	
 	-- 'screen' is gPhone.phoneScreen, it’s easier to write this way
 	
 	-- 'objects' is the table in which all app-related screen elements are stored
@@ -48,19 +48,18 @@ function APP.Run( objects, screen )
 		
 		local button = vgui.Create("DButton", objects.Panel)
 	]]
-end
+    end
 
--- You can create your own functions and reference them in the default APP functions
--- Its just for neatness and the existance of custom functions is entirely optional
+    -- You can create your own functions and reference them in the default APP functions
+    -- Its just for neatness and the existance of custom functions is entirely optional
 
-function APP.Paint( screen )
+    function APP.Paint( screen )
 	-- Overrides the phone’s screen’s paint function
 	
 	-- You will have to draw your own background
 	-- draw.RoundedBox(2, 0, 0, screen:GetTall(), Color(0, 0, 0))
 	-- Don't put any Derma in here, only surface and draw libraries
-end
+    end
 
--- Adds the app to the phone
-gPhone.AddApp(APP)
-`
+    -- Adds the app to the phone
+    gPhone.AddApp(APP)
