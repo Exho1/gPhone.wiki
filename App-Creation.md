@@ -3,7 +3,7 @@ Creating an application for the gPhone will be easy for anyone with a knowledge 
 ## Example App
 Copy this to create your own app
 
-`local APP = {}
+    local APP = {}
 
 -- Name that appears on the home screen
 APP.PrintName = "App Name"
