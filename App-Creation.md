@@ -5,11 +5,8 @@ Copy this to create your own app
 
     local APP = {}
 
-    -- Name that appears on the home screen
     APP.PrintName = "App Name"
-    -- Path to the icon, relative to materials directory
     APP.Icon = "vgui/gphone/app_image.png"
-    -- (optional) Only gamemode in which this app can be run, only use if the app has gamemode-specific functions or variables
     APP.Gamemode = "DarkRP"
 
     -- Called when your App opens
@@ -17,13 +14,13 @@ Copy this to create your own app
 	
     end
 
-    -- Called when the phone screen's Paint function is called
+    -- Overrides the phone screen's Paint function
     function APP.Paint( screen )
 	
     end
 
-    -- You MUST uncomment this line for the app to work. This adds it to the phone
-    --gPhone.AddApp(APP)
+    -- Adds this application to the phone
+    gPhone.AddApp(APP)
 
 
 ## App Format explained
