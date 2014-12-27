@@ -7,10 +7,16 @@ Copy this to create your own app
 
     APP.PrintName = "App Name"
     APP.Icon = "vgui/gphone/app_image.png"
-    APP.Gamemode = "DarkRP"
+    APP.Gamemode = nil
+    APP.AllowedUsergroups = nil
 
     -- Called when your App opens
     function APP.Run( objects, screen )
+	
+    end
+
+    -- Called when the phone screen's Think function is called
+    function APP.Think( screen )
 	
     end
 
@@ -33,6 +39,8 @@ Copy this to create your own app
     APP.Icon = "vgui/gphone/app_image.png"
     -- (optional) Gamemode in which this app can be run, only use if the app has gamemode-specific functions or variables
     APP.Gamemode = "DarkRP"
+    -- (optional) Usergroups which can use this app, all others will be directed to a denial screen. 
+    APP.AllowedUsergroups = {}
 
     -- Called when your App opens
     function APP.Run( objects, screen )	
@@ -45,6 +53,11 @@ Copy this to create your own app
 		
 		local button = vgui.Create("DButton", objects.Panel)
 	]]
+    end
+
+    -- Called when the phone screen's Think function is called
+    function APP.Think( screen )
+	
     end
 
     -- You can create your own functions and reference them in the default APP functions
