@@ -4,4 +4,6 @@
 
     hook.Add( "gPhone_ShouldAppRun", "Example_Hook", function( name, data )
         if name == “finances” then 
+            return false -- Return false to send the client to the home screen
+        end
     end)
