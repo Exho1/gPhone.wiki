@@ -14,7 +14,7 @@ Called when an application tries to run on the phone and passes the Gamemode che
 
 ## Serverside
 
-**gPhone_ShouldAppRun**
+**gPhone_ShouldAllowTransaction**
 
 Called when the server is about to wire money through the Finances app
 
@@ -33,5 +33,5 @@ Called when the server is about to wire money through the Finances app
 Called when the phone has finished initializing and is on the player's screen
 
     hook.Add( "gPhone_Built", "Example_Hook", function( ply )
-	
+        print( ply.." has opened their phone!" ) 
     end)
