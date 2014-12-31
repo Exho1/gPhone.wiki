@@ -2,10 +2,26 @@
 ## Clientside
 
 **gPhone_ShouldAppRun**
+
 Called when an application tries to run on the phone and passes the Gamemode check
 
     hook.Add( "gPhone_ShouldAppRun", "Example_Hook", function( name, data )
         if name == “finances” then 
             return false -- Return false to send the client to the home screen
+        end
+    end)
+
+
+## Clientside
+
+**gPhone_ShouldAppRun**
+Called when the server is about to wire money through the Finances app
+    hook.Add("gPhone_ShouldAllowTransaction", "Example_Hook", function( sender, receiver, amount )
+        if not sender:IsAdmin() or not sender:IsSuperAdmin() then
+            return false, “Only Admins and Super Admins can transfer money”
+        end
+
+        if amount > 1000 then
+            return false, “Too much money to send!”
         end
     end)
