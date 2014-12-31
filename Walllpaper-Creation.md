@@ -4,9 +4,9 @@
 
 3. Place the image into the ‘a’ directory if you want it to be only yours or the ‘b’ directory if you want it to be resourced to all clients
 
-*  garrysmod/materials/vgui/gphone/wallpapers
+*  a. garrysmod/materials/vgui/gphone/wallpapers
 
-*  garrysmod/addons/gPhone/materials/vgui/gphone/wallpapers
+*  b. garrysmod/addons/gPhone/materials/vgui/gphone/wallpapers
 
 4. Open the gPhone and go to Settings->Wallpaper
 
