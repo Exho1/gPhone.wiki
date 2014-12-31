@@ -12,9 +12,10 @@ Called when an application tries to run on the phone and passes the Gamemode che
     end)
 
 
-## Clientside
+## Serverside
 
 **gPhone_ShouldAppRun**
+
 Called when the server is about to wire money through the Finances app
 
     hook.Add("gPhone_ShouldAllowTransaction", "Example_Hook", function( sender, receiver, amount )
@@ -25,4 +26,12 @@ Called when the server is about to wire money through the Finances app
         if amount > 1000 then
             return false, “Too much money to send!”
         end
+    end)
+
+**gPhone_Built**
+
+Called when the phone has finished initializing and is on the player's screen
+
+    hook.Add( "gPhone_Built", "Example_Hook", function( ply )
+	
     end)
