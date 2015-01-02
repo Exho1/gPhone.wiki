@@ -37,6 +37,7 @@ Copy this to create your own app
 
 
 ## App Format explained
+Note: All custom images should go in the materials/vgui/gphone directory so the gPhone can automatically resource them :)
 
     local APP = {} -- Creates the app table, this should be local
 
