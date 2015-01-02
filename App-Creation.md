@@ -7,8 +7,8 @@ Copy this to create your own app
 
     APP.PrintName = "App Name"
     APP.Icon = "vgui/gphone/app_image.png"
-    APP.Gamemode = nil
-    APP.AllowedUsergroups = nil
+    APP.Gamemode = ""
+    APP.AllowedUsergroups = {}
     APP.FPS = nil
 
     -- Called when your App opens
