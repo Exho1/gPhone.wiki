@@ -66,7 +66,14 @@ Copy this to create your own app
 
     -- Called when the phone screen's Think function is called
     function APP.Think( screen )
-	
+        -- Using APP.FPS sets this function to attempt to run X times per second, it detours off the Think hook
+        -- Most game logic like moving objects or detecting keys should go in here
+    end
+
+    -- Called when the app is told to close and the app's objects are about to be cleaned up
+    function APP.Close()
+        -- Note: You do NOT have to rotate the phone or hide any panels in the 'objects' table
+        -- The phone will automatically remove all app elements to make it presentable for the home screen
     end
 
     -- You can create your own functions and reference them in the default APP functions
