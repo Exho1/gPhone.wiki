@@ -1,7 +1,9 @@
 Creating an application for the gPhone will be easy for anyone with a knowledge of Derma and Lua. Create a Lua file in garrysmod/lua/gphone/apps and give the file a unique name then paste the example code into the file and get to work! You can find resources and documentation for Derma on the Garry's Mod Wiki and I will be adding documentation on gPhone functions later
 
+Note: All custom images should go in the materials/vgui/gphone/apps directory so the gPhone can automatically resource them
+
 ## Example App
-Copy this to create your own app
+Copy this to create your own app:
 
     local APP = {}
 
@@ -37,7 +39,6 @@ Copy this to create your own app
 
 
 ## App Format explained
-Note: All custom images should go in the materials/vgui/gphone directory so the gPhone can automatically resource them :)
 
     local APP = {} -- Creates the app table, this should be local
 
