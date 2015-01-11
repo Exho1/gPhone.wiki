@@ -33,5 +33,15 @@ Called when the server is about to wire money through the Finances app
 Called when the phone has finished initializing and is on the player's screen
 
     hook.Add( "gPhone_Built", "Example_Hook", function( ply )
-        print( ply.." has opened their phone!" ) 
+        print( ply:Nick().." has opened their phone!" ) 
+    end)
+
+**gPhone_ReceivedClientData**
+
+Called when a table has been sent to the server using the "gPhone_DataTransfer" net message
+
+    hook.Add( "gPhone_Built", "Example_Hook", function( ply, header, tbl )
+        if header == GPHONE_MONEY_TRANSFER then
+            print(ply:Nick().." has transferred money!")
+            PrintTable(tbl)
     end)
