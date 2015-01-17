@@ -9,6 +9,7 @@ Copy this to create your own app:
 
     APP.PrintName = "App Name"
     APP.Icon = "vgui/gphone/app_image.png"
+    APP.Tags = {}
     APP.Gamemode = ""
     APP.AllowedUsergroups = {}
     APP.FPS = nil
@@ -46,6 +47,8 @@ Copy this to create your own app:
     APP.PrintName = "App Name"
     -- Path to the icon (materials/vgui/gphone/….)
     APP.Icon = "vgui/gphone/app_image.png"
+    -- Short describing words for your app which may be used to help name a folder containing your app
+    APP.Tags = {}
     -- Gamemode in which this app can be run, only use if the app has gamemode-specific functions or variables
     APP.Gamemode = "DarkRP"
     -- Usergroups which can use this app, all others will be directed to a denial screen. 
