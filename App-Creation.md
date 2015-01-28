@@ -94,3 +94,52 @@ Copy this to create your own app:
 
     -- Adds the app to the phone
     gPhone.AddApp(APP)
+
+## Security
+As a rule of thumb, you should never trust the client with anything. Especially not when making apps that deal in money, points, or other items that you would not want players to be able to exploit. You should check values against similar conditions on both the client and server so that any caught on the server could be assumed that the player is cheating. A good example would be the Finances app
+
+Here is the client-side portion of the finances app, it checks the basics like sending money to yourself or wiring negative money. The purpose of this is to prevent legitimate players from screwing around with money and it will stop them here.
+
+    if not IsValid(targetPlayer) or targetPlayer == LocalPlayer() then
+        gPhone.chatMsg( "Invalid target to wire money to!" )
+        return
+    elseif moneyAmount == nil or moneyAmount <= 0 or math.abs(moneyAmount) != moneyAmount then
+        gPhone.chatMsg( "Invalid amount of money to wire!" )
+        return
+    elseif moneyAmount > tonumber( LocalPlayer():getDarkRPVar("money") ) then
+        gPhone.chatMsg( "You do not have enough money to send!" )
+        return
+    end
+
+Now we jump the server-side part under sv_phone.lua. Here 
+
+    if not IsValid(target) or target == ply then
+        gPhone.chatMsg( ply, "Unable to complete transaction - invalid recipient" )
+        return
+    end
+
+    -- If a negative or string amount got through, stop it
+    if amount < 0 or amount == nil then 
+        gPhone.chatMsg( ply, "Unable to complete transaction - nil amount" )
+        return
+    else
+    -- Force the amount to be positive. If a negative value is passed then the 'exploiter' will still transfer the cash
+        amount = math.abs(amount) 
+    end
+
+    -- Make sure the player has this money and didn't cheat it on the client
+    if plyWallet > amount then 	
+        -- Last measure before allowing the deal, call the hook
+        local shouldTransfer, denyReason = hook.Run( "gPhone_ShouldAllowTransaction", ply, target, amount )
+        if shouldTransfer == false then
+            if denyReason != nil then
+                gPhone.chatMsg( ply, denyReason )
+            else
+                gPhone.chatMsg( ply, "Unable to complete transaction, sorry" )
+            end
+        return
+    end
+
+
+
+## Badges
