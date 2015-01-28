@@ -111,7 +111,7 @@ Here is the client-side portion of the finances app, it checks the basics like s
         return
     end
 
-Now we jump the server-side part under sv_phone.lua. Here 
+Now we jump the server-side part under sv_phone.lua. Here I run through the same checks as on the client just a little differently before transferring money. The only legitimate catch here would be if the player logged off before the transaction could be completed, besides that everyone who caught here could be considered a cheater. Its not definite as glitches can happen but 9 times out of 10, they will have used clientside files instead of the phone. 
 
     if not IsValid(target) or target == ply then
         gPhone.chatMsg( ply, "Unable to complete transaction - invalid recipient" )
@@ -123,7 +123,7 @@ Now we jump the server-side part under sv_phone.lua. Here
         gPhone.chatMsg( ply, "Unable to complete transaction - nil amount" )
         return
     else
-    -- Force the amount to be positive. If a negative value is passed then the 'exploiter' will still transfer the cash
+    -- Force the amount to be positive. If a negative value is passed then the 'exploiter' will still transfer the cash 
         amount = math.abs(amount) 
     end
 
@@ -140,6 +140,13 @@ Now we jump the server-side part under sv_phone.lua. Here
         return
     end
 
-
+Be careful when dealing with currency, security should be your top priority. 
 
 ## Badges
+You can add and remove badges on your app's homescreen icon as you please. Using the 'incrementBadge' and decrementBadge' functions to add or subtract 1 notification. As of 1/27/15 these badges do not save over sessions but likely will later on. 
+
+### gPhone.incrementBadge( app, id )
+Adds a badge or updates an existing one to the homescreen app. Both arguments are strings; 'app' is the case-insensitive name of the app and 'id' is a unique string which identifies this badge.
+
+### gPhone.decrementBadge( app, id, bAll )
+Removes a badge entirely or decreases an existing one. The first two arguments function as the incrementBadge function above but the third (optional) argument is a boolean. On true, it will remove all badges from that app regardless of id
