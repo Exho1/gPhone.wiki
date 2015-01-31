@@ -156,11 +156,11 @@ Removes a badge entirely or decreases an existing one. The first two arguments f
 
 You can also alert your players of app events using the two types of phone notifications available. You have the Alert notification which requires the player to select one of two options to continue or the Banner notification which requires no input to continue.
 
-### gPhone.notifyAlert( tbl, optionFunction1, optionFunction2, bCloseOnSelect )
+### gPhone.notifyAlert( tbl, optionFunction1, optionFunction2, bOneOption, bCloseOnSelect )
 
 `tbl = {title="My question", msg="Would you like to continue?", options={"Nope", "Yup"}}`
 
-That is how the table should look for the alert. The two option functions correspond to their key in the tbl.options table and they have two arguments ( pnl, value ) which are the alert panel and chosen value respectively. In this example 'optionFunction1' will be run when the client selects the "nope" button. The standard should be the 'negative' option comes first followed by a 'positive' one. bCloseOnSelect determines if the panel should close when a button is selected, it is true by default.
+That is how the table should look for the alert. The two option functions correspond to their key in the tbl.options table and they have two arguments ( pnl, value ) which are the alert panel and chosen value respectively. In this example 'optionFunction1' will be run when the client selects the "nope" button. The standard should be the 'negative' option comes first followed by a 'positive' one. bOneOption means that this alert will only have one choice in which case you don't have to include the second 'options' table entry or a second function. bCloseOnSelect determines if the panel should close when a button is selected, it is true by default.
 
 ### gPhone.notifyBanner( tbl, onClickFunc )
 
