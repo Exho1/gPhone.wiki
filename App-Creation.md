@@ -1,6 +1,7 @@
 Creating an application for the gPhone will be easy for anyone with a knowledge of Derma and Lua. Create a Lua file in garrysmod/lua/gphone/apps and give the file a unique name then paste the example code into the file and get to work! You can find resources and documentation for Derma on the Garry's Mod Wiki and I will be adding documentation on gPhone functions later
 
 Note: All custom images should go in the materials/vgui/gphone/apps directory so the gPhone can automatically resource them
+Note 2: Apps do NOT run in the background, they stop running after the player jumps to the homescreen
 
 ## Example App
 Copy this to create your own app:
@@ -150,3 +151,19 @@ Adds a badge or updates an existing one to the homescreen app. Both arguments ar
 
 ### gPhone.decrementBadge( app, id, bAll )
 Removes a badge entirely or decreases an existing one. The first two arguments function as the incrementBadge function above but the third (optional) argument is a boolean. On true, it will remove all badges from that app regardless of id
+
+## Notifications
+
+You can also alert your players of app events using the two types of phone notifications available. You have the Alert notification which requires the player to select one of two options to continue or the Banner notification which requires no input to continue.
+
+### gPhone.notifyAlert( tbl, optionFunction1, optionFunction2, bCloseOnSelect )
+
+`tbl = {title="My question", msg="Would you like to continue?", options={"Nope", "Yup"}}`
+
+That is how the table should look for the alert. The two option functions correspond to their key in the tbl.options table and they have two arguments ( pnl, value ) which are the alert panel and chosen value respectively. In this example 'optionFunction1' will be run when the client selects the "nope" button. The standard should be the 'negative' option comes first followed by a 'positive' one. bCloseOnSelect determines if the panel should close when a button is selected, it is true by default.
+
+### gPhone.notifyBanner( tbl, onClickFunc )
+
+`tbl = {msg="Exho wants you to play gPong!", app="gPong"}`
+
+This table example shows how the banner notification should be set up. Its pretty simple where the msg is whatever you want written and app is the name of the app that sends this notification (if any). The app key is also used to get the homescreen icon of that app which when clicked launches the app. The onClickFunc does exactly what it says and runs with one argument ( the app name from your table ), you can use it to launch the notifying app.
