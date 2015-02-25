@@ -1,6 +1,6 @@
 ## Introduction
 
-The gPhone uses a custom system similar to Trouble in Terrorist Town's to handle multiple languages, the language is stored as a table of strings and has multiple functions to deal with it.
+The gPhone uses a custom system similar to Trouble in Terrorist Town's to handle multiple languages, the language is stored as a table of strings and has multiple functions to deal with it. This allows for the base phone and 3rd party apps to appeal to a wider audience of Garry's Mod players.
 
 ## Creating a new language
 
