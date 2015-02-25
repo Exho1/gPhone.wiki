@@ -1,4 +1,4 @@
-Creating an application for the gPhone will be easy for anyone with a knowledge of Derma and Lua. Create a Lua file in garrysmod/lua/gphone/apps and give the file a unique name then paste the example code into the file and get to work! You can find resources and documentation for Derma on the Garry's Mod Wiki and I will be adding documentation on gPhone functions later
+Creating an application for the gPhone will be easy for anyone with a knowledge of Derma and Lua. Create a Lua file in garrysmod/lua/gphone/apps and give the file a unique name then paste the example code into the file and get to work! You should handle any serverside stuff through a seperate file in lua/autorun using the 'gPhone_ReceivedClientData' hook to track the 'gPhone_DataTransfer' net message.
 
 Note: All custom images should go in the materials/vgui/gphone/apps directory so the gPhone can automatically resource them
 Note 2: Apps do NOT run in the background, they stop running after the player jumps to the homescreen
@@ -167,3 +167,11 @@ That is how the table should look for the alert. The two option functions corres
 `tbl = {msg="Exho wants you to play gPong!", app="gPong"}`
 
 This table example shows how the banner notification should be set up. Its pretty simple where the msg is whatever you want written and app is the name of the app that sends this notification (if any). The app key is also used to get the homescreen icon of that app which when clicked launches the app. The onClickFunc does exactly what it says and runs with one argument ( the app name from your table ), you can use it to launch the notifying app.
+
+## Saving data
+
+The gPhone has a clientside system built in to write and read table saved through a text document. You can use this to save highscores, difficulty, a level, or whatever you need. Its not secure as it is on the client's computer so anyone with a little dedication and knowledge can edit the json string in the text document
+
+`gPhone.setAppData( app, key, value )`
+
+`gPhone.getAppData( app, key )`
