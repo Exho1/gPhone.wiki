@@ -10,10 +10,12 @@ Copy this to create your own app:
 
     APP.PrintName = "App Name"
     APP.Icon = "vgui/gphone/app_image.png"
+    APP.Author = "Coder Name"
     APP.Tags = {}
     APP.Gamemode = ""
     APP.AllowedUsergroups = {}
     APP.FPS = nil
+    APP.Hidden = false
 
     -- Called when your App opens
     function APP.Run( objects, screen )
@@ -48,6 +50,8 @@ Copy this to create your own app:
     APP.PrintName = "App Name"
     -- Path to the icon (materials/vgui/gphone/….)
     APP.Icon = "vgui/gphone/app_image.png"
+    -- Your name which can be used to attribute this app to you
+    APP.Author = "Coder Name"
     -- Short describing words for your app which may be used to help name a folder containing your app
     APP.Tags = {}
     -- Gamemode in which this app can be run, only use if the app has gamemode-specific functions or variables
@@ -56,6 +60,8 @@ Copy this to create your own app:
     APP.AllowedUsergroups = {}
     -- Used ONLY for games to detour the app's Think function into a ticker that attempts to call it X times per second
     APP.FPS = nil
+    -- Prevents the app from appearing on the homescreen initially 
+    APP.Hidden = false
 
     -- Called when your App opens
     function APP.Run( objects, screen )	
