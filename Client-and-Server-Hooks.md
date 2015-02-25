@@ -1,3 +1,4 @@
+The gPhone uses hooks to expose phone events to scripts outside of the phone itself, you can use these to deny requests or just keep track of what happens within the phone.
 
 ## Clientside
 
@@ -5,9 +6,19 @@
 
 Called when an application tries to run on the phone and passes the Gamemode check
 
-    hook.Add( "gPhone_ShouldAppRun", "Example_Hook", function( name, data )
+    hook.Add( "gPhone_shouldAppRun", "Example_Hook", function( name, data )
         if name == “finances” then 
             return false -- Return false to send the client to the home screen
+        end
+    end)
+
+**gPhone_languageChanged**
+
+Called when the client's language is changed
+
+    hook.Add( "gPhone_languageChanged", "Example_Hook", function( oldLang, newLang )
+        if oldLang == "english" then
+            print("Hey there foreigner!")
         end
     end)
 
@@ -18,7 +29,7 @@ Called when an application tries to run on the phone and passes the Gamemode che
 
 Called when the server is about to wire money through the Finances app
 
-    hook.Add("gPhone_ShouldAllowTransaction", "Example_Hook", function( sender, receiver, amount )
+    hook.Add("gPhone_shouldAllowTransaction", "Example_Hook", function( sender, receiver, amount )
         if not sender:IsAdmin() or not sender:IsSuperAdmin() then
             return false, “Only Admins and Super Admins can transfer money”
         end
@@ -32,7 +43,7 @@ Called when the server is about to wire money through the Finances app
 
 Called when the phone has finished initializing and is on the player's screen
 
-    hook.Add( "gPhone_Built", "Example_Hook", function( ply )
+    hook.Add( "gPhone_built", "Example_Hook", function( ply )
         print( ply:Nick().." has opened their phone!" ) 
     end)
 
@@ -40,7 +51,7 @@ Called when the phone has finished initializing and is on the player's screen
 
 Called when a table has been sent to the server using the "gPhone_DataTransfer" net message
 
-    hook.Add( "gPhone_Built", "Example_Hook", function( ply, header, tbl )
+    hook.Add( "gPhone_ReceivedClientData", "Example_Hook", function( ply, header, tbl )
         if header == GPHONE_MONEY_TRANSFER then
             print(ply:Nick().." has transferred money!")
             PrintTable(tbl)
