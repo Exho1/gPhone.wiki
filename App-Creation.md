@@ -39,7 +39,7 @@ Copy this to create your own app:
     end
 
     -- Adds this application to the phone
-    gPhone.AddApp(APP)
+    gPhone.addApp(APP)
 
 
 ## App Format explained
@@ -100,7 +100,7 @@ Copy this to create your own app:
     end
 
     -- Adds the app to the phone
-    gPhone.AddApp(APP)
+    gPhone.addApp(APP)
 
 ## Security
 As a rule of thumb, you should never trust the client with anything. Especially not when making apps that deal in money, points, or other items that you would not want players to be able to exploit. You should check values against similar conditions on both the client and server so that any caught on the server could be assumed that the player is cheating. A good example would be the Finances app
